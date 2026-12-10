@@ -4,3 +4,5 @@ pandas
 yfinance
 dash
 plotly
+pytest
+ruff
