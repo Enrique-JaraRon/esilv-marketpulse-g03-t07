@@ -1,16 +1,15 @@
-﻿from pathlib import Path
 import csv
 import json
+from pathlib import Path
 
-from providers.bloomberg_provider import load_bloomberg_history
-from providers.yahoo_provider import fetch_yahoo_prices
 from analytics import (
     align_series,
-    calculate_period_return,
     calculate_base_100,
+    calculate_period_return,
     calculate_relative_performance,
 )
-
+from providers.bloomberg_provider import load_bloomberg_history
+from providers.yahoo_provider import fetch_yahoo_prices
 
 DATA_DIR = Path("data/sample")
 
@@ -79,23 +78,15 @@ def build_market_snapshot():
     if PROVIDER == "csv":
         prices = load_prices()
 
-        instrument_prices = filter_prices(
-            prices, instrument["ticker"]
-        )
-        benchmark_prices = filter_prices(
-            prices, benchmark["ticker"]
-        )
+        instrument_prices = filter_prices(prices, instrument["ticker"])
+        benchmark_prices = filter_prices(prices, benchmark["ticker"])
 
     elif PROVIDER == "yahoo":
         instrument_prices = fetch_yahoo_prices(
-            instrument["ticker"],
-            lookback=LOOKBACK,
-            interval=INTERVAL
+            instrument["ticker"], lookback=LOOKBACK, interval=INTERVAL
         )
         benchmark_prices = fetch_yahoo_prices(
-            benchmark["ticker"],
-            lookback=LOOKBACK,
-            interval=INTERVAL
+            benchmark["ticker"], lookback=LOOKBACK, interval=INTERVAL
         )
 
     elif PROVIDER == "bloomberg":
@@ -105,21 +96,15 @@ def build_market_snapshot():
     else:
         raise ValueError(f"Unknown provider: {PROVIDER}")
 
-    aligned_instrument, aligned_benchmark = align_series(
-        instrument_prices, benchmark_prices
-    )
+    aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
 
     if not aligned_instrument:
-        raise RuntimeError(
-            "No common trading sessions for AAPL and SP500."
-        )
+        raise RuntimeError("No common trading sessions for AAPL and SP500.")
 
     instrument_return = calculate_period_return(aligned_instrument)
     benchmark_return = calculate_period_return(aligned_benchmark)
 
-    relative_performance = calculate_relative_performance(
-        instrument_return, benchmark_return
-    )
+    relative_performance = calculate_relative_performance(instrument_return, benchmark_return)
 
     instrument_base_100 = calculate_base_100(aligned_instrument)
     benchmark_base_100 = calculate_base_100(aligned_benchmark)
@@ -161,17 +146,11 @@ def main():
 
     print()
     print("Instrument")
-    display_market_summary(
-        instrument, snapshot["instrument_prices"]
-    )
+    display_market_summary(instrument, snapshot["instrument_prices"])
 
     print()
     print("Benchmark")
-    display_market_summary(
-        benchmark,
-        snapshot["benchmark_prices"],
-        show_currency=False
-    )
+    display_market_summary(benchmark, snapshot["benchmark_prices"], show_currency=False)
 
     print()
     print("Comparison (aligned)")

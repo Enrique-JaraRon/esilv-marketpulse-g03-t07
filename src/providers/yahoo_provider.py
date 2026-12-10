@@ -1,7 +1,5 @@
-
 import pandas as pd
 import yfinance as yf
-
 
 CANONICAL_TO_YAHOO = {
     "AAPL": "AAPL",
@@ -9,11 +7,7 @@ CANONICAL_TO_YAHOO = {
 }
 
 
-def fetch_yahoo_prices(
-    canonical_ticker,
-    lookback="1mo",
-    interval="1d"
-):
+def fetch_yahoo_prices(canonical_ticker, lookback="1mo", interval="1d"):
     if canonical_ticker not in CANONICAL_TO_YAHOO:
         raise ValueError(f"Unknown ticker: {canonical_ticker}")
 
