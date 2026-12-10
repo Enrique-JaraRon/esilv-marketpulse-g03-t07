@@ -51,6 +51,29 @@
   </a>
 </p>
 
+## Run the T07 version
+
+MarketPulse compares Apple (AAPL) with the S&P 500 (SP500) over one month
+at a daily interval. The terminal and the Dash dashboard show period returns,
+relative performance, and a base-100 comparison.
+
+The validated data source is Bloomberg in `APPROVED_SAMPLE` mode. This mode
+uses the sample data included in the repository and requires no Bloomberg
+Terminal session.
+
+From the repository root, install the dependencies and choose a runtime:
+
+```bash
+python -m pip install -r requirements.txt
+python src/main.py
+python src/dashboard.py
+```
+
+On Windows, if `python` opens the Microsoft Store, use `py -3` in its place.
+After starting the dashboard, open <http://127.0.0.1:8050/>.
+
+Lab evidence is available in [evidence/](evidence/).
+
 ## What students build
 
 MarketPulse starts deliberately small and evolves across 12 practical labs.
