@@ -36,7 +36,7 @@ def calculate_period_return(prices):
         raise ValueError("First close cannot be zero.")
 
     last_close = float(prices[-1]["close"])
-    return ((last_close / first_close) - 1.0) * 10.0
+    return ((last_close / first_close) - 1.0) * 100.0
 
 
 def calculate_base_100(prices):
